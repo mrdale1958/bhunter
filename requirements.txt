@@ -1,0 +1,18 @@
+# Core dependencies
+requests==2.31.0
+beautifulsoup4==4.12.3
+playwright==1.47.0
+sqlalchemy==2.0.35
+pyyaml==6.0.2
+apscheduler==3.10.4
+python-dotenv==1.0.1
+
+# LLM
+llama-cpp-python==0.3.1
+
+# Notifications
+colorama==0.4.6
+
+# Utilities
+python-dateutil==2.9.0
+numpy==2.1.3

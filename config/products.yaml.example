@@ -1,0 +1,48 @@
+# Product Configuration
+# Define which products to monitor
+# Copy this file to products.yaml and customize it
+
+products:
+  # Carhartt K87 Pocket Tees - Primary colors
+  - name: "Carhartt K87 Pocket Tee"
+    style_number: "K87"
+    colors:
+      - Navy
+      - Black
+      - Heather Gray
+      - White
+    sizes:
+      - L
+      - XL
+    sleeve_lengths:
+      - Long
+      - Short
+    # Alert if price drops below this amount
+    target_price: 18.00
+
+  # Carhartt K87 Pocket Tees - Additional colors
+  - name: "Carhartt K87 Pocket Tee"
+    style_number: "K87"
+    colors:
+      - Carhartt Brown
+      - Port
+      - Dark Green
+    sizes:
+      - L
+    sleeve_lengths:
+      - Long
+    target_price: 20.00
+
+  # Add more products here following the same format
+  # Example for a different style:
+  # - name: "Carhartt K126 Long Sleeve Workwear Pocket T-Shirt"
+  #   style_number: "K126"
+  #   colors:
+  #     - Navy
+  #     - Black
+  #   sizes:
+  #     - L
+  #     - XL
+  #   sleeve_lengths:
+  #     - Long
+  #   target_price: 25.00

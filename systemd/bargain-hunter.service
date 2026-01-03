@@ -1,0 +1,20 @@
+[Unit]
+Description=Bargain Hunter AI Agent
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/bhunter
+Environment="PATH=/home/pi/bhunter/venv/bin"
+ExecStart=/home/pi/bhunter/venv/bin/python /home/pi/bhunter/main.py --start
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=bargain-hunter
+
+[Install]
+WantedBy=multi-user.target

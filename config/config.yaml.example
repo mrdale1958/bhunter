@@ -1,0 +1,80 @@
+# Bargain Hunter Configuration
+# Copy this file to config.yaml and customize it
+
+database:
+  # Path to SQLite database file
+  path: "data/bargains.db"
+
+llm:
+  # Path to llama.cpp model file (e.g., llama-2-7b.Q4_K_M.gguf)
+  # Download models from https://huggingface.co/TheBloke
+  # Recommended: llama-2-7b-chat.Q4_K_M.gguf or mistral-7b-instruct-v0.2.Q4_K_M.gguf
+  model_path: "models/llama-2-7b-chat.Q4_K_M.gguf"
+
+  # LLM inference parameters
+  temperature: 0.3  # Lower = more focused, higher = more creative
+  max_tokens: 300   # Maximum response length
+  n_ctx: 2048       # Context window size
+  n_threads: 4      # Number of CPU threads to use
+
+scheduler:
+  # How often to check prices (in hours)
+  check_interval_hours: 12
+
+  # Delay between collector requests (in seconds) to avoid rate limiting
+  stagger_delay_seconds: 30
+
+collectors:
+  # Which collectors to enable
+  enabled:
+    - carhartt
+    # - amazon  # Uncomment when implemented
+    # - sierra  # Uncomment when implemented
+
+  # Collector settings
+  timeout_seconds: 30
+  max_retries: 3
+  user_agent: "Mozilla/5.0 (compatible; BargainHunter/1.0)"
+
+  # Playwright settings
+  headless: true  # Run browser in headless mode
+
+notifications:
+  # Enable/disable notifications
+  enabled: true
+
+  # Notification methods to use
+  methods:
+    - console
+    - email  # Requires email configuration below
+
+  # Only notify for deals with score >= this threshold
+  threshold_score: 7
+
+  # Don't send multiple notifications for the same product within this many hours
+  cooldown_hours: 24
+
+  # Quiet hours (no notifications during this time)
+  quiet_hours:
+    start: "22:00"  # 10 PM
+    end: "08:00"    # 8 AM
+
+email:
+  # SMTP server settings (example for Gmail)
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+
+  # Email addresses
+  from_address: "your-email@gmail.com"
+  to_address: "your-email@gmail.com"
+
+  # Password - IMPORTANT: Use environment variable EMAIL_PASSWORD instead of storing here
+  # For Gmail, use an App Password: https://support.google.com/accounts/answer/185833
+  password: ""  # Leave empty and use EMAIL_PASSWORD environment variable
+
+analysis:
+  # Minimum days of price history required before analyzing deals
+  min_history_days: 7
+
+  # Threshold for considering a price a "deal" (percentage off average)
+  deal_threshold_percent: 15
